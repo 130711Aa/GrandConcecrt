@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Spirited Away Orchestra Night | A Magical Symphony Experience</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0B1A3A",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0a0a14",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <link href="styles.css" rel="stylesheet" />
+    <script src="scripts.js" defer></script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 selection:bg-primary/30">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 border-b border-white/10 glass-panel">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary dark:text-slate-100 text-3xl">filter_drama</span>
+                <span class="text-xl tracking-tight uppercase font-serif font-black">Orchestra Night</span>
+            </div>
+            <div class="hidden md:flex items-center gap-10">
+                <a class="text-sm font-medium hover:text-primary dark:hover:text-blue-400 transition-colors"
+                    href="#about">About</a>
+                <a class="text-sm font-medium hover:text-primary dark:hover:text-blue-400 transition-colors"
+                    href="#details">Details</a>
+                <a class="text-sm font-medium hover:text-primary dark:hover:text-blue-400 transition-colors"
+                    href="#seatmap">Seat Map</a>
+                <a class="text-sm font-medium hover:text-primary dark:hover:text-blue-400 transition-colors"
+                    href="#tickets">Tickets</a>
+                <a class="text-sm font-medium hover:text-primary dark:hover:text-blue-400 transition-colors"
+                    href="#gallery">Gallery</a>
+                <a class="text-sm font-medium hover:text-primary dark:hover:text-blue-400 transition-colors"
+                    href="#faq">FAQ</a>
+            </div>
+            <a href="#tickets" class="bg-primary text-white px-6 py-2.5 rounded-full font-bold text-sm glow-button">
+                Buy Ticket
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero"
+        class="relative min-h-screen flex items-center justify-center overflow-hidden py-32 md:py-48 bg-background-dark">
+        <!-- Particle Canvas Layer -->
+        <canvas id="particle-canvas" class="absolute inset-0 z-0 pointer-events-none opacity-60"></canvas>
+        <div id="hero-bg" class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-b from-primary/40 via-background-dark/80 to-background-dark">
+            </div>
+            <img alt="Atmospheric twilight background" class="w-full h-full object-cover"
+                data-alt="Twilight sky with floating particles and glowing lanterns"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA28PxSmGwZoyp6MFY8zwZDpAHbXMlWXwq3rQaM1LycDoE319kIb_hbFelFI4uLkWZeIx3uXJcT6ZvDl1akkHea_Od-1kwGNjVaxIWfTlivAISfngUb1ijHvNeIGNYeuG11VyNeV9Ntpyxx7Vloun1VfeUm6RuFWPgsHb7xJExCjPniLeUDXuUsSoMko7BqeDPYhJqPqodCVBZ7pZrdmsIVM6rcquIT1DIu_tvYDPOrXq5Jn1MWJjOCFxJDIxSjrNqbWep-FduV0fE" />
+        </div>
+        <div id="hero-content" class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8">
+                <span class="material-symbols-outlined text-sm text-blue-400">auto_awesome</span>
+                <span class="text-xs font-bold tracking-widest uppercase">A Ghibli Tribute Experience</span>
+            </div>
+            <h1
+                class="text-5xl md:text-8xl font-black text-white mb-6 leading-tight text-glow tracking-tighter font-serif md:text-9xl leading-[1.1]">
+                SPIRITED AWAY<br />ORCHESTRA NIGHT
+            </h1>
+            <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Step into a world of wonder as Joe Hisaishi's legendary score comes to life through a breathtaking live
+                symphony.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#tickets"
+                    class="w-full sm:w-auto px-10 py-4 bg-primary text-white rounded-full font-bold text-lg glow-button flex items-center justify-center gap-2 ring-4 ring-primary/30 shadow-[0_0_40px_rgba(11,26,58,0.6)]">
+                    <span class="material-symbols-outlined">confirmation_number</span>
+                    Buy Ticket
+                </a>
+                <button
+                    class="w-full sm:w-auto px-10 py-4 bg-white/10 hover:bg-white/20 text-white rounded-full font-bold text-lg border border-white/20 transition-all flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined">play_circle</span>
+                    Watch Teaser
+                </button>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+            <span class="material-symbols-outlined text-3xl">expand_more</span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="px-6 overflow-hidden py-32 md:py-40" id="about">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative reveal-on-scroll">
+                <div class="absolute -top-10 -left-10 w-40 h-40 bg-primary/30 rounded-full blur-[80px]"></div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-8 leading-tight font-serif italic">About The <br /><span
+                        class="text-primary dark:text-blue-400">Magical Event</span></h2>
+                <p class="text-lg text-slate-400 leading-relaxed mb-6">
+                    Journey into the spirit realm with us for an evening of ethereal beauty. This isn't just a concert;
+                    it's a cinematic voyage through one of animation's most beloved masterpieces.
+                </p>
+                <p class="text-lg text-slate-400 leading-relaxed mb-8">
+                    Our 80-piece symphony orchestra will perform every iconic theme from Joe Hisaishi's score,
+                    synchronized with stunning cinematic projections that breathe life into Chihiro's adventure.
+                </p>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="glass-panel p-6 rounded-xl">
+                        <span
+                            class="material-symbols-outlined text-primary dark:text-blue-400 mb-3 text-3xl">music_note</span>
+                        <h4 class="font-bold mb-1 font-serif">Live Symphony</h4>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider">80-piece orchestra</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-xl">
+                        <span
+                            class="material-symbols-outlined text-primary dark:text-blue-400 mb-3 text-3xl">high_quality</span>
+                        <h4 class="font-bold mb-1 font-serif">Immersive Audio</h4>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider">Hi-Fi Dolby Atmos</p>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="relative rounded-2xl overflow-hidden aspect-square md:aspect-auto md:h-[600px] shadow-2xl reveal-on-scroll delay-200">
+                <img alt="Live Orchestra Performance" class="w-full h-full object-cover"
+                    data-alt="Grand orchestra performing on stage with blue lighting"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBz5IwLMgHM4b2CZQm4MSN6J_b6yeOjSPQIUv87QGEOmJxzRRmrTT2n3Sbc0KctHNL8IHUt8dxVmGo-R0WXJPhxS8UwVwps7SorvR_dw6LkdMa6B6vW0V9-o9OoW2l5uP7DSkBj86QXtb-wFgFScEwwui8lMfPOjJFR3AfOBoD7WcOgkv9hVyQ_mIYLmts5ID5_2NaHAQLfwf4x29p5BxX96MrpC4DIo-zBqxyPGIMt8ciPaZYiOBj4eh3-Aw9u7zm9uYcfHMu3K48" />
+                <div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 via-transparent to-transparent">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Details Section -->
+    <section class="bg-primary/5 py-32 md:py-40" id="details">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="flex flex-col items-center text-center p-10 glass-panel rounded-2xl reveal-on-scroll">
+                    <div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-6">
+                        <span class="material-symbols-outlined text-3xl text-blue-400">calendar_month</span>
+                    </div>
+                    <p class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-2">Date</p>
+                    <h3 class="text-3xl font-black font-serif">12 October</h3>
+                </div>
+                <div
+                    class="flex flex-col items-center text-center p-10 glass-panel rounded-2xl border-primary/30 ring-2 ring-primary/20 reveal-on-scroll delay-100">
+                    <div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-6">
+                        <span class="material-symbols-outlined text-3xl text-blue-400">location_on</span>
+                    </div>
+                    <p class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-2">Venue</p>
+                    <h3 class="text-3xl font-black font-serif">Concert Hall</h3>
+                </div>
+                <div
+                    class="flex flex-col items-center text-center p-10 glass-panel rounded-2xl reveal-on-scroll delay-200">
+                    <div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-6">
+                        <span class="material-symbols-outlined text-3xl text-blue-400">schedule</span>
+                    </div>
+                    <p class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-2">Duration</p>
+                    <h3 class="text-3xl font-black font-serif">120 Minutes</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seat Map Section -->
+    <section class="py-32 md:py-40 bg-background-dark/80 relative" id="seatmap">
+
+        <!-- Seat map tooltip (shared) -->
+        <div id="sm-tip"
+            style="position:fixed;display:none;z-index:9999;pointer-events:none;background:rgba(10,5,22,.97);border:1px solid rgba(180,130,255,.25);border-radius:8px;padding:8px 13px;font-family:Inter,sans-serif;font-size:.67rem;line-height:1.8;min-width:130px;backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(0,0,0,.6);color:#f0e8ff;">
+        </div>
+
+        <!-- Seat map styles -->
+        <style>
+            #sm-outer {
+                width: 100%;
+                overflow-x: auto;
+            }
+
+            #sm-cv {
+                position: relative;
+                transform-origin: top left;
+                margin: 0 auto;
+            }
+
+            .sm-seat {
+                position: absolute;
+                border-radius: 2px;
+                cursor: pointer;
+                transition: filter .12s, transform .1s;
+            }
+
+            .sm-seat.invitation {
+                cursor: not-allowed;
+                opacity: 0.7;
+            }
+
+            .sm-seat:not(.invitation):hover {
+                filter: brightness(1.45);
+                transform: scale(1.2);
+                z-index: 20;
+            }
+
+            #smi-bg {
+                position: fixed;
+                inset: 0;
+                z-index: 5000;
+                background: rgba(8, 4, 18, .65);
+                backdrop-filter: blur(6px);
+                display: none;
+                align-items: center;
+                justify-content: center;
+            }
+
+            #smi-bg.open {
+                display: flex;
+            }
+
+            #smi-box {
+                background: linear-gradient(145deg, #1a0d30, #0e0820);
+                border: 1px solid rgba(180, 130, 255, .22);
+                border-radius: 16px;
+                padding: 28px 28px 24px;
+                min-width: 220px;
+                max-width: 300px;
+                width: 90%;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+                position: relative;
+            }
+
+            #smi-box .d {
+                width: 32px;
+                height: 32px;
+                border-radius: 6px;
+                margin-bottom: 14px;
+            }
+
+            #smi-box h4 {
+                font-size: .75rem;
+                font-weight: 700;
+                letter-spacing: .12em;
+                color: #c0b0e8;
+                margin-bottom: 6px;
+                font-family: Inter, sans-serif;
+            }
+
+            #smi-box .sid {
+                display: none;
+            }
+
+            #smi-box .pl {
+                font-size: .62rem;
+                color: #7060a0;
+                letter-spacing: .1em;
+                margin-bottom: 4px;
+                font-family: Inter, sans-serif;
+            }
+
+            #smi-box .pv {
+                font-size: 1.2rem;
+                font-weight: 800;
+                color: #f0e8ff;
+                font-family: Inter, sans-serif;
+            }
+
+            #smi-box .cx {
+                position: absolute;
+                top: 12px;
+                right: 14px;
+                background: rgba(255, 255, 255, .07);
+                border: none;
+                border-radius: 50%;
+                width: 26px;
+                height: 26px;
+                cursor: pointer;
+                color: #a090c0;
+                font-size: 14px;
+                line-height: 26px;
+                text-align: center;
+            }
+
+            #smi-box .cx:hover {
+                background: rgba(255, 255, 255, .14);
+            }
+
+            .sm-lbl {
+                position: absolute;
+                font-size: 9px;
+                font-weight: 600;
+                letter-spacing: .1em;
+                color: #6860a0;
+                pointer-events: none;
+                font-family: Inter, sans-serif;
+            }
+
+            .sm-div {
+                position: absolute;
+                left: 3%;
+                right: 3%;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, rgba(170, 130, 255, .3), transparent);
+            }
+
+            #sm-stage {
+                position: absolute;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: Inter, sans-serif;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: .28em;
+                color: rgba(120, 200, 255, .9);
+                background: linear-gradient(140deg, #14304e, #0a1c38);
+                border: 1px solid rgba(70, 150, 255, .28);
+                box-shadow: 0 0 24px rgba(55, 130, 255, .14), inset 0 0 16px rgba(55, 130, 255, .06);
+            }
+
+            #sm-legend {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px 20px;
+                margin-top: 18px;
+                padding: 12px 16px;
+                background: rgba(255, 255, 255, .04);
+                border: 1px solid rgba(255, 255, 255, .08);
+                border-radius: 12px;
+            }
+
+            .sm-li {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                font-size: .68rem;
+                color: #9080b8;
+                font-family: Inter, sans-serif;
+            }
+
+            .sm-sw {
+                width: 12px;
+                height: 12px;
+                border-radius: 2px;
+                flex-shrink: 0;
+            }
+        </style>
+
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 font-serif tracking-tight text-white">Choose Your Seat
+                </h2>
+            </div>
+
+            <div class="glass-panel p-6 md:p-10 rounded-3xl reveal-on-scroll delay-100">
+                <div id="sm-outer">
+                    <div id="sm-cv"></div>
+                </div>
+                <div id="sm-legend"></div>
+            </div>
+        </div>
+
+        <!-- Seat detail popup -->
+        <div id="smi-bg">
+            <div id="smi-box">
+                <button class="cx" id="smi-close">✕</button>
+                <div class="d" id="smi-dot"></div>
+                <h4 id="smi-cat"></h4>
+                <div class="sid" id="smi-id"></div>
+                <div class="pl">HARGA TIKET</div>
+                <div class="pv" id="smi-price"></div>
+            </div>
+        </div>
+
+        <script>
+                (function () {
+                    const Z = 8, S = 11, W = 700, MX = 350;
+                    const CATS = {
+                        Glowspire: { col: '#A17AB9', price: 130000 },
+                        Starlume: { col: '#E6B3BF', price: 110000 },
+                        Lanternwish: { col: '#5DA188', price: 95000 },
+                        Auryn: { col: '#5783A2', price: 95000 },
+                        Invitation: { col: '#B07CFF', price: 150000 },
+                    };
+                    let uid = 0;
+                    const seat = (lv, sec, cat, x, y) => ({ id: `${lv}-${sec}-${String(++uid).padStart(4, '0')}`, lv, sec, cat, price: CATS[cat].price, color: CATS[cat].col, x, y });
+                    const rl = n => Math.round(MX - ((n - 1) * S + Z) / 2);
+
+                    function blk(lv, sec, cat, y0, cfg) {
+                        return cfg.flatMap((n, r) => { const lx = rl(n); return Array.from({ length: n }, (_, c) => seat(lv, sec, cat, lx + c * S, y0 + r * S)); });
+                    }
+                    function lwedge(lv, sec, cat, y0, cfg, ctrLeft) {
+                        const nR = cfg.length, gap = 2 * S;
+                        return cfg.flatMap((n, r) => { const rightPx = ctrLeft - gap - (nR - 1 - r) * S; const lx = rightPx - (n - 1) * S - Z; return Array.from({ length: n }, (_, c) => seat(lv, sec, cat, lx + c * S, y0 + r * S)); });
+                    }
+                    const rwedge = (lv, sec, seats) => seats.map(s => ({ ...s, id: `${lv}-${sec}-${String(++uid).padStart(4, '0')}`, lv, sec, x: W - s.x - Z }));
+                    function mixrow(lv, sec, segs, y) {
+                        const tot = segs.reduce((a, sg) => a + sg.n, 0); const lx = rl(tot); let col = 0;
+                        return segs.flatMap(sg => Array.from({ length: sg.n }, () => seat(lv, sec, sg.cat, lx + (col++) * S, y)));
+                    }
+
+                    const Y = {
+                        L2_C: 26, L2_W: 26 + 2 * S, DIV: 26 + 7 * S + 14,
+                        L1_T: 26 + 7 * S + 32,
+                        L1_ST: 26 + 7 * S + 32 + 2.5 * S,
+                        L1_GL: 26 + 7 * S + 32 + 2.5 * S + 5 * S,
+                        L1_MX: 26 + 7 * S + 32 + 2.5 * S + 5 * S + 5 * S,
+                        L1_W0: 26 + 7 * S + 32 + 2.5 * S + S,
+                        L1_W1: 26 + 7 * S + 32 + 2.5 * S + 4 * S + S,
+                    };
+                    const L2L = rl(25), L1L = rl(42);
+
+                    const l2c = [...blk('L2', 'C0', 'Starlume', Y.L2_C, [25, 25, 25]), ...blk('L2', 'C1', 'Starlume', Y.L2_C + 3 * S, [23, 23]), ...blk('L2', 'C2', 'Lanternwish', Y.L2_C + 5 * S, [23, 23])];
+                    const l2lwR = lwedge('L2', 'LW', 'Lanternwish', Y.L2_W, [4, 5, 6], L2L);
+                    const l2rw = rwedge('L2', 'RW', l2lwR);
+                    const l1top = blk('L1', 'TOP', 'Auryn', Y.L1_T, [41]);
+                    const l1star = blk('L1', 'ST', 'Starlume', Y.L1_ST, [28, 35, 42, 40, 40]);
+                    const l1glow = blk('L1', 'GL', 'Glowspire', Y.L1_GL, [26, 31, 33, 35, 37]);
+                    const l1mix = mixrow('L1', 'MX', [{ cat: 'Glowspire', n: 4 }, { cat: 'Invitation', n: 20 }, { cat: 'Glowspire', n: 3 }], Y.L1_MX);
+                    const l1lw0R = lwedge('L1', 'LW0', 'Glowspire', Y.L1_W0, [4, 5, 6, 7], L1L);
+                    const l1lw1R = lwedge('L1', 'LW1', 'Auryn', Y.L1_W1, [5, 5], L1L);
+                    const l1rw0 = rwedge('L1', 'RW0', l1lw0R);
+                    const l1rw1 = rwedge('L1', 'RW1', l1lw1R);
+
+                    const ALL = [...l2c, ...l2lwR, ...l2rw, ...l1top, ...l1star, ...l1glow, ...l1mix, ...l1lw0R, ...l1lw1R, ...l1rw0, ...l1rw1];
+
+                    const STAGE_Y = Y.L1_MX + Z + 24, STAGE_H = 32, STAGE_W = Math.round(26 * S);
+                    const CANVAS_H = STAGE_Y + STAGE_H + 24;
+
+                    const cv = document.getElementById('sm-cv');
+                    cv.style.cssText = `width:${W}px;height:${CANVAS_H}px;`;
+
+                    const outerEl = document.getElementById('sm-outer');
+                    function doScale() {
+                        const sc = Math.min(1, (outerEl.clientWidth || 480) / W);
+                        cv.style.transform = `scale(${sc})`;
+                        cv.style.marginBottom = (CANVAS_H * sc - CANVAS_H) + 'px';
+                    }
+                    doScale(); window.addEventListener('resize', doScale);
+
+                    function addLbl(txt, y) { const d = document.createElement('div'); d.className = 'sm-lbl'; d.textContent = txt; d.style.cssText = `left:4px;top:${y - 13}px;`; cv.appendChild(d); }
+                    addLbl('L₂  ·  Upper Balcony', Y.L2_C);
+                    addLbl('L₁  ·  Main Floor', Y.L1_T);
+                    const dv = document.createElement('div'); dv.className = 'sm-div'; dv.style.top = Y.DIV + 'px'; cv.appendChild(dv);
+                    const stg = document.createElement('div'); stg.id = 'sm-stage'; stg.textContent = 'STAGE';
+                    stg.style.cssText = `left:${MX - STAGE_W / 2}px;top:${STAGE_Y}px;width:${STAGE_W}px;height:${STAGE_H}px;`;
+                    cv.appendChild(stg);
+
+                    const tip = document.getElementById('sm-tip');
+                    const smiBg = document.getElementById('smi-bg');
+                    document.getElementById('smi-close').onclick = () => smiBg.classList.remove('open');
+                    smiBg.addEventListener('click', e => { if (e.target === smiBg) smiBg.classList.remove('open'); });
+                    ALL.forEach(s => {
+                        const el = document.createElement('div');
+                        el.className = 'sm-seat';
+                        el.style.cssText = `left:${s.x}px;top:${s.y}px;width:${Z}px;height:${Z}px;background:${s.color};`;
+                        if (s.cat === 'Invitation') el.classList.add('invitation');
+                        el.addEventListener('click', () => {
+                            if (s.cat === 'Invitation') return;
+                            document.getElementById('smi-dot').style.background = s.color;
+                            document.getElementById('smi-cat').textContent = s.cat;
+                            document.getElementById('smi-id').style.display = 'none';
+                            document.getElementById('smi-price').textContent = 'IDR ' + s.price.toLocaleString('id-ID');
+                            smiBg.classList.add('open');
+                        });
+                        el.addEventListener('mouseenter', () => {
+                            if (s.cat === 'Invitation') {
+                                tip.innerHTML = `<strong>${s.cat}</strong><br><span style="color:#ff8888">Not for Sale</span>`;
+                            } else {
+                                tip.innerHTML = `<strong>${s.cat}</strong><br>IDR ${s.price.toLocaleString('id-ID')}`;
+                            }
+                            tip.style.display = 'block';
+                        });
+                        el.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+                        el.addEventListener('mousemove', e => { tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY - 8) + 'px'; });
+                        cv.appendChild(el);
+                    });
+
+                    [['Glowspire', '#A17AB9'], ['Starlume', '#E6B3BF'], ['Lanternwish', '#5DA188'], ['Auryn', '#5783A2'], ['Invitation', '#B07CFF']].forEach(([n, c]) => {
+                        const d = document.createElement('div'); d.className = 'sm-li';
+                        d.innerHTML = `<div class="sm-sw" style="background:${c}"></div><span>${n}</span>`;
+                        document.getElementById('sm-legend').appendChild(d);
+                    });
+                })();
+        </script>
+    </section>
+
+    <!-- Tickets Section -->
+    <section class="px-6 relative overflow-hidden py-32 md:py-40" id="tickets">
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent opacity-50 pointer-events-none">
+        </div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 font-serif tracking-tight">Secure Your Passage</h2>
+                <p class="text-slate-400">Choose your seating tier for this unforgettable night.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+                <!-- Glowspire -->
+                <div
+                    class="p-8 glass-panel rounded-2xl flex flex-col items-center border-[#A17AB9] ring-2 ring-[#A17AB9]/50 relative shadow-2xl reveal-on-scroll">
+                    <div
+                        class="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#A17AB9] px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest text-white">
+                        Premium View</div>
+                    <h4 class="text-2xl font-black mb-4 text-[#A17AB9] font-serif mt-2">Glowspire</h4>
+                    <div class="mb-6 text-center">
+                        <span class="text-sm font-medium text-slate-400">Rp</span>
+                        <span class="text-4xl font-black text-white">130.000</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-300 w-full flex-grow">
+                        <li class="flex items-center gap-3"><span
+                                class="material-symbols-outlined text-[#A17AB9] text-base">stars</span> Premium Central Viewing
+                        </li>
+                        <li class="flex items-center gap-3"><span
+                                class="material-symbols-outlined text-[#A17AB9] text-base">stars</span> Best Acoustics
+                        </li>
+                    </ul>
+                    <a href="https://yesplis.com/event/spirited-away-orchestra" target="_blank"
+                        class="w-full py-3 bg-[#A17AB9] text-white rounded-xl font-bold glow-button text-center mt-auto">Buy
+                        Ticket</a>
+                </div>
+                
+                <!-- Starlume -->
+                <div
+                    class="p-8 glass-panel rounded-2xl flex flex-col items-center border-[#E6B3BF]/50 h-full reveal-on-scroll delay-100">
+                    <h4 class="text-xl font-bold mb-4 font-serif text-[#E6B3BF]">Starlume</h4>
+                    <div class="mb-6 text-center">
+                        <span class="text-sm font-medium text-slate-400">Rp</span>
+                        <span class="text-4xl font-black text-white">110.000</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-300 w-full flex-grow">
+                        <li class="flex items-center gap-2"><span
+                                class="material-symbols-outlined text-[#E6B3BF] text-sm">check_circle</span> Great Central View</li>
+                        <li class="flex items-center gap-2"><span
+                                class="material-symbols-outlined text-[#E6B3BF] text-sm">check_circle</span> Balcony & Main Options</li>
+                    </ul>
+                    <a href="https://yesplis.com/event/spirited-away-orchestra" target="_blank"
+                        class="w-full py-3 bg-white/5 hover:bg-white/10 rounded-xl font-bold transition-all border border-white/10 text-center mt-auto">Buy
+                        Ticket</a>
+                </div>
+
+                <!-- Lanternwish -->
+                <div
+                    class="p-8 glass-panel rounded-2xl flex flex-col items-center border-[#5DA188]/30 h-full reveal-on-scroll delay-200">
+                    <h4 class="text-xl font-bold mb-4 font-serif text-[#5DA188]">Lanternwish</h4>
+                    <div class="mb-6 text-center">
+                        <span class="text-sm font-medium text-slate-400">Rp</span>
+                        <span class="text-4xl font-black text-white">95.000</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-300 w-full flex-grow">
+                        <li class="flex items-center gap-2"><span
+                                class="material-symbols-outlined text-[#5DA188] text-sm">check_circle</span> Upper Balcony Seating</li>
+                        <li class="flex items-center gap-2"><span
+                                class="material-symbols-outlined text-[#5DA188] text-sm">check_circle</span> Panoramic Stage View</li>
+                    </ul>
+                    <a href="https://yesplis.com/event/spirited-away-orchestra" target="_blank"
+                        class="w-full py-3 bg-white/5 hover:bg-white/10 rounded-xl font-bold transition-all border border-white/10 text-center mt-auto">Buy
+                        Ticket</a>
+                </div>
+
+                <!-- Auryn -->
+                <div
+                    class="p-8 glass-panel rounded-2xl flex flex-col items-center border-[#5783A2]/30 h-full reveal-on-scroll delay-300">
+                    <h4 class="text-xl font-bold mb-4 font-serif text-[#5783A2]">Auryn</h4>
+                    <div class="mb-6 text-center">
+                        <span class="text-sm font-medium text-slate-400">Rp</span>
+                        <span class="text-4xl font-black text-white">95.000</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-300 w-full flex-grow">
+                        <li class="flex items-center gap-2"><span
+                                class="material-symbols-outlined text-[#5783A2] text-sm">check_circle</span> Front Floor Access</li>
+                        <li class="flex items-center gap-2"><span
+                                class="material-symbols-outlined text-[#5783A2] text-sm">check_circle</span> Immersive Stage Proximity</li>
+                    </ul>
+                    <a href="https://yesplis.com/event/spirited-away-orchestra" target="_blank"
+                        class="w-full py-3 bg-white/5 hover:bg-white/10 rounded-xl font-bold transition-all border border-white/10 text-center mt-auto">Buy
+                        Ticket</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="bg-background-dark/50 py-32 md:py-40" id="gallery">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-black mb-12 text-center font-serif tracking-tight reveal-on-scroll">Magical Moments
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                <div class="aspect-square rounded-2xl overflow-hidden group reveal-on-scroll reveal-scale">
+                    <img alt="Orchestra detail"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        data-alt="Close up of a violin being played in warm light"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBozyN3SbQTal6MqZG9u4R-YtHL-pFn77rv6FJy3MEl7IUSJPVeIhKhTYMUHywyR2G5gEh249LD26dCEN2VIOWknFoa18F1wTrfUcKG0fuVMDeiMb7EwF__ruwEwlz6Z95o2aOadMxG14qTHntLfWD0Dofnp5r7tCPnrnjt3pSGoL-CBVk2qrUW95BfvDdBhzwpYl-0u0UvU_e5RxJFzi3Eikt75H66Ovkxu1Ukm_78Fh3YLbLmJJL2ibqhhUnCJboySIwiqAtNbdA" />
+                </div>
+                <div class="aspect-square rounded-2xl overflow-hidden group reveal-on-scroll reveal-scale delay-100">
+                    <img alt="Stage equipment"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        data-alt="Microphone on stage with concert hall bokeh"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJFmB2TgP9wXv9tWHPLmmSU2MSuGyN-wKGT8CZnt3qC4pHlWyWsT0jjE4hG-8NCx4AsPaU2_hh_Ge1cICgKLpFJnA0HP0dFWGrvNvInvY98EK62g59YHmepdT2Kw3cBfjz3vxFy-bWUxDEa03DJZPvMEdBLTuTBlWFeGAIsk0zdG3eQYbWqv4iuJX5p8_DMvEHoj1t9vdE3CBZlkhd-PjrbIl5a9bVcuEzB071kPcWkY8cy0Xz0QJNNzjoEnbmD63REJ0pSnwLsqM" />
+                </div>
+                <div
+                    class="aspect-[4/5] md:row-span-2 rounded-2xl overflow-hidden group reveal-on-scroll reveal-scale delay-200">
+                    <img alt="Orchestra ensemble"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        data-alt="Wide shot of a symphony orchestra performing"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAl7KeuMSzlXpXCkyI3Ht9pYhWDElm5nujC4KL_4qIPRYoYMpm6wAeMAZOY9mO9srF-sPHxSIer1FF1ar5in5RBIeErgiigc_gLauhUlZ78b3NVU7BFXfpAig8wvl45Js5HW1E7zDkC09udR1he-KtSgl-hhFnh8BpSjtQ9bYrcu5aud_5wrEcqDghka8vDEwWFyfdhDgB_LU0Y9Eyo_O8LXzgVoSxokzzF75xZ78Ws4BhW1CO4nRw6spDzzk4K7T-yPsEDbPxvyYk" />
+                </div>
+                <div class="aspect-square rounded-2xl overflow-hidden group reveal-on-scroll reveal-scale delay-300">
+                    <img alt="Atmospheric audience"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        data-alt="Crowd cheering at a classical concert venue"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcM5a1C1kVNsWfXKaOT-6MA4YCq-FcFfFUBrTjV3KuoKGaQwdqHC2qmfyW6XjveFm6z4AbbR4PYjNk_1U0Ch5LZNkPXIaJKoAtNREavIMroJW36VxWOrsJAoZz5-tpaHbXO6T3hUkVfbsJFxv1qBU3BxZWD83dJtvvCfcs_4vEN0Q963gqu7f1Hxn34u4t9oRX_RPQnD3xLcjg-qINdIYnWtfbRqF1MTRGGuZ1S_kyjWGRDHNXzBvH37w4gWunDnRG_FsiEuNNQpM" />
+                </div>
+                <div class="aspect-square rounded-2xl overflow-hidden group reveal-on-scroll reveal-scale delay-400">
+                    <img alt="The conductor"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        data-alt="Conductor leading an orchestra with dramatic lighting"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtPv2X9O5SaC7R0pKyZM4ybCIHrTOGZjT7Z-OumNvYEaXUFYtJ8F0zrUMwIrmaeJWA125AnpMCdMvLLFTN9-EFziv-uQrkejBwY8wd_cwCFdhbvSuVGYomXt-78SLejCbRTRcF_Rik4HsPicOzeLc2wwlwuzHTrjtDFsFZvA-MfTpbRi8925QVPSUKMHbo9WAPcm4cEMBaN7cUts9ZxTiCOjvYCxeQIQ8IA_pE-dG06EYBlDDeIhE6WAHWbQ8AeJzfjwiS6OPYTOQ" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown Timer Output -->
+    <section class="py-24 bg-primary/20 border-y border-white/5" id="countdown">
+        <div class="max-w-4xl mx-auto px-6 text-center reveal-on-scroll">
+            <h3 class="text-sm font-bold tracking-[0.3em] uppercase mb-8 text-blue-400 font-serif">Event Starts In</h3>
+            <div class="flex justify-center gap-4 md:gap-12">
+                <div class="flex flex-col">
+                    <span id="timer-days" class="text-4xl md:text-6xl font-black mb-2">00</span>
+                    <span class="text-xs uppercase tracking-widest text-slate-400 font-bold">Days</span>
+                </div>
+                <div class="text-4xl md:text-6xl font-black opacity-30">:</div>
+                <div class="flex flex-col">
+                    <span id="timer-hours" class="text-4xl md:text-6xl font-black mb-2">00</span>
+                    <span class="text-xs uppercase tracking-widest text-slate-400 font-bold">Hours</span>
+                </div>
+                <div class="text-4xl md:text-6xl font-black opacity-30">:</div>
+                <div class="flex flex-col">
+                    <span id="timer-minutes" class="text-4xl md:text-6xl font-black mb-2">00</span>
+                    <span class="text-xs uppercase tracking-widest text-slate-400 font-bold">Minutes</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="px-6 py-32 md:py-40" id="faq">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-4xl font-black mb-12 text-center font-serif tracking-tight reveal-on-scroll">Frequently
+                Asked Questions</h2>
+            <div class="space-y-4">
+                <div class="glass-panel p-6 rounded-2xl reveal-on-scroll">
+                    <details class="group">
+                        <summary class="flex items-center justify-between cursor-pointer list-none">
+                            <h4 class="font-bold font-serif">Is cosplay allowed for the event?</h4>
+                            <span
+                                class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                        </summary>
+                        <p class="mt-4 text-slate-400 text-sm leading-relaxed">
+                            Absolutely! We encourage fans to come dressed as their favorite Ghibli characters. However,
+                            please ensure your costume doesn't obstruct the view of others and doesn't include any
+                            prohibited items.
+                        </p>
+                    </details>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl reveal-on-scroll delay-100">
+                    <details class="group">
+                        <summary class="flex items-center justify-between cursor-pointer list-none">
+                            <h4 class="font-bold font-serif">What is the refund policy?</h4>
+                            <span
+                                class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                        </summary>
+                        <p class="mt-4 text-slate-400 text-sm leading-relaxed">
+                            Tickets are non-refundable. However, you can transfer your ticket to another person up to 48
+                            hours before the event starts through our ticketing portal.
+                        </p>
+                    </details>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl reveal-on-scroll delay-200">
+                    <details class="group">
+                        <summary class="flex items-center justify-between cursor-pointer list-none">
+                            <h4 class="font-bold font-serif">Are children allowed?</h4>
+                            <span
+                                class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                        </summary>
+                        <p class="mt-4 text-slate-400 text-sm leading-relaxed">
+                            The event is suitable for children aged 6 and above. Children must have their own tickets
+                            and be accompanied by an adult at all times.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="px-6 relative">
+        <div class="max-w-5xl mx-auto rounded-3xl overflow-hidden relative p-12 md:p-24 text-center reveal-on-scroll">
+            <div class="absolute inset-0 z-0">
+                <div class="absolute inset-0 bg-primary/80 mix-blend-multiply"></div>
+                <img alt="Concert atmosphere" class="w-full h-full object-cover"
+                    data-alt="Concert stage lights reflecting off a dark surface"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJw4ipJubNiD0xN4BHFG2lyFdrj5ccZZ8BN2jBngG7WJromCAnpHmqbb4eVmbYMfPPibzRsOinCUA5M6DxwHOUei82Y_w2D78E8PPWPelwQX6lLcHpQFvHIGV_t5_XclH9BHhFS_ta3tPA0vhUr4KxmWa3sgMhB9Bd9ACRO8ua5zcoMB2xviaXWMXYaCh3hhFv7mS0i00tEyK4yHkrhgMGJsvjdOP92n2zLaI801ryjZzRn6kQUC6zq0dwUag-nUt0-m4SMahy1f0" />
+            </div>
+            <div class="relative z-10">
+                <h2 class="text-4xl md:text-6xl font-black mb-8 leading-tight font-serif">Step Into The Spirit World
+                    Through Music</h2>
+                <p class="text-xl text-slate-200 mb-10 max-w-xl mx-auto opacity-80">
+                    Don't miss the chance to experience the magic live. Limited seats available for this one-night-only
+                    performance.
+                </p>
+                <a href="#tickets"
+                    class="inline-block px-12 py-5 bg-white text-primary rounded-full font-black text-xl hover:bg-slate-100 transition-colors shadow-[0_0_30px_rgba(255,255,255,0.2)]">
+                    Buy Tickets Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-white/5 mt-32 md:mt-40">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary dark:text-slate-100 text-2xl">filter_drama</span>
+                <span class="text-lg font-bold tracking-tight uppercase">Orchestra Night</span>
+            </div>
+            <p class="text-slate-500 text-sm">© 2024 Orchestra Night Productions. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a class="text-slate-400 hover:text-white transition-colors" href="#"><span
+                        class="material-symbols-outlined">public</span></a>
+                <a class="text-slate-400 hover:text-white transition-colors" href="#"><span
+                        class="material-symbols-outlined">alternate_email</span></a>
+                <a class="text-slate-400 hover:text-white transition-colors" href="#"><span
+                        class="material-symbols-outlined">share</span></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Seat Modal -->
+    <div id="seat-modal"
+        class="modal-overlay fixed inset-0 z-[100] flex items-center justify-center p-4 bg-background-dark/80 backdrop-blur-sm">
+        <div id="modal-content-container"
+            class="modal-content glass-panel w-full max-w-lg rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/10 relative mt-16 md:mt-0">
+            <button id="modal-close"
+                class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors z-10 text-white focus:outline-none">
+                <span class="material-symbols-outlined text-xl">close</span>
+            </button>
+
+            <div class="p-8 md:p-10 relative">
+                <div
+                    class="absolute -top-20 -right-20 w-40 h-40 bg-primary/40 rounded-full blur-[50px] pointer-events-none">
+                </div>
+
+                <h3 id="modal-zone-name" class="text-3xl font-black font-serif text-white mb-2 tracking-tight">Zone Name
+                </h3>
+                <p id="modal-zone-desc" class="text-slate-400 text-sm leading-relaxed mb-6">Zone Description</p>
+
+                <div class="mb-8">
+                    <span class="text-sm font-medium text-slate-500 uppercase tracking-widest">Price</span>
+                    <div id="modal-zone-price" class="text-4xl font-black text-white font-display mt-1 tracking-tight">
+                        Rp -</div>
+                </div>
+
+                <div class="mb-8 p-6 bg-white/5 rounded-2xl border border-white/5">
+                    <h4 class="text-sm font-bold uppercase tracking-widest text-slate-300 mb-4">Benefits</h4>
+                    <ul id="modal-zone-benefits" class="space-y-3">
+                        <!-- Benefits injected via JS -->
+                    </ul>
+                </div>
+
+                <a id="modal-buy-btn" href="#" target="_blank"
+                    class="block w-full text-center py-4 bg-primary text-white rounded-xl font-bold glow-button text-lg ring-2 ring-primary/50">
+                    Buy via Yesplis
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Seat Map – Fantasy Concert</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(ellipse at 50% 0%, #2e0a54 0%, transparent 55%), #130924;
+      color: #f0e8ff;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 12px 56px;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      margin-bottom: 3px;
+      background: linear-gradient(95deg, #ddb0ff, #90c8ff, #ffd0f0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .sub {
+      font-size: .67rem;
+      color: #7870a0;
+      letter-spacing: .14em;
+      margin-bottom: 24px;
+    }
+
+    /* Map */
+    #outer {
+      width: 100%;
+      max-width: 700px;
+      overflow: hidden;
+    }
+
+    #cv {
+      position: relative;
+      transform-origin: top left;
+    }
+
+    .seat {
+      position: absolute;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: filter .12s, transform .1s;
+    }
+
+    .seat.invitation {
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+    .seat.invitation:hover {
+      filter: none;
+      transform: none;
+      z-index: auto;
+    }
+
+    .seat:hover {
+      filter: brightness(1.45);
+      transform: scale(1.22);
+      z-index: 20;
+    }
+
+
+
+    .lbl {
+      position: absolute;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      color: #6860a0;
+      pointer-events: none;
+    }
+
+    .divl {
+      position: absolute;
+      left: 3%;
+      right: 3%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(170, 130, 255, .3), transparent);
+    }
+
+    #stage {
+      position: absolute;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .28em;
+      color: rgba(120, 200, 255, .9);
+      background: linear-gradient(140deg, #14304e, #0a1c38);
+      border: 1px solid rgba(70, 150, 255, .28);
+      box-shadow: 0 0 24px rgba(55, 130, 255, .14), inset 0 0 16px rgba(55, 130, 255, .06);
+    }
+
+    /* Legend */
+    #legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px 18px;
+      margin-top: 20px;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .67rem;
+      color: #9080b8;
+    }
+
+    .sw {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+    }
+
+
+
+    /* Seat modal */
+    #seat-modal-bg {
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(8,4,18,.65); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center;
+    }
+    #seat-modal-bg.open { display: flex; }
+    #seat-modal {
+      background: linear-gradient(145deg,#1a0d30,#0e0820);
+      border: 1px solid rgba(180,130,255,.22);
+      border-radius: 16px; padding: 28px 28px 24px;
+      min-width: 220px; max-width: 300px; width: 90%;
+      box-shadow: 0 20px 60px rgba(0,0,0,.6);
+      position: relative;
+    }
+    #seat-modal .sm-dot {
+      width: 32px; height: 32px; border-radius: 6px; margin-bottom: 14px;
+    }
+    #seat-modal h4 { font-size: .75rem; font-weight: 700; letter-spacing: .12em; color: #c0b0e8; margin-bottom: 6px; }
+    #seat-modal .sm-id { display: none; }
+    #seat-modal .sm-price { font-size: 1.2rem; font-weight: 800; color: #f0e8ff; }
+    #seat-modal .sm-price-label { font-size: .62rem; color: #7060a0; letter-spacing: .1em; margin-bottom: 4px; }
+    #seat-modal .sm-close {
+      position: absolute; top: 12px; right: 14px;
+      background: rgba(255,255,255,.07); border: none; border-radius: 50%;
+      width: 26px; height: 26px; cursor: pointer; color: #a090c0;
+      font-size: 14px; line-height: 26px; text-align: center;
+    }
+    #seat-modal .sm-close:hover { background: rgba(255,255,255,.14); }
+
+    /* Tooltip */
+    #tip {
+      position: fixed;
+      display: none;
+      z-index: 999;
+      pointer-events: none;
+      background: rgba(16, 6, 32, .96);
+      border: 1px solid rgba(180, 130, 255, .26);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: .66rem;
+      line-height: 1.75;
+      min-width: 126px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, .6);
+    }
+  </style>
+</head>
+
+<body>
+  <h1>FANTASY CONCERT</h1>
+  <p class="sub">SELECT YOUR SEAT</p>
+  <div id="outer">
+    <div id="cv"></div>
+  </div>
+  <div id="legend"></div>
+
+  <div id="tip"></div>
+
+  <!-- Seat popup -->
+  <div id="seat-modal-bg">
+    <div id="seat-modal">
+      <button class="sm-close" id="sm-close-btn">✕</button>
+      <div class="sm-dot" id="smp-dot"></div>
+      <h4 id="smp-cat"></h4>
+      <div class="sm-id" id="smp-id"></div>
+      <div class="sm-price-label">HARGA TIKET</div>
+      <div class="sm-price" id="smp-price"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ─── constants ─── */
+    const Z = 8;    // seat px
+    const S = 11;   // stride px  (seat + 3px gap)
+    const W = 700;  // canvas width
+    const MX = 350;  // mirror axis x
+
+    /* ─── categories ─── */
+    const C = {
+      Glowspire: { col: '#A17AB9', price: 130000 },
+      Starlume: { col: '#E6B3BF', price: 110000 },
+      Lanternwish: { col: '#5DA188', price: 95000 },
+      Auryn: { col: '#5783A2', price: 95000 },
+      Invitation: { col: '#B07CFF', price: 150000 },
+    };
+
+    let uid = 0;
+    const seat = (lv, sec, cat, x, y) => ({
+      id: `${lv}-${sec}-${String(++uid).padStart(4, '0')}`,
+      lv, sec, cat, price: C[cat].price, color: C[cat].col, x, y
+    });
+
+    /* cx(n): x of seat 0 in a centred n-seat row */
+    const rl = n => Math.round(MX - ((n - 1) * S + Z) / 2);
+
+    /* build centred block (variable-width rows) */
+    function blk(lv, sec, cat, y0, cfg) {
+      return cfg.flatMap((n, r) => {
+        const lx = rl(n);
+        return Array.from({ length: n }, (_, c) => seat(lv, sec, cat, lx + c * S, y0 + r * S));
+      });
+    }
+
+    /* build left wedge: row r has cfg[r] seats.
+       All rows share the same LEFT x (straight left edge, diagonal right edge).
+       Bottom row (widest) right-aligns closest to center. */
+    function lwedge(lv, sec, cat, y0, cfg, ctrLeft) {
+      const nR = cfg.length, gap = 2 * S;
+      return cfg.flatMap((n, r) => {
+        const rightPx = ctrLeft - gap - (nR - 1 - r) * S;
+        const lx = rightPx - (n - 1) * S - Z;
+        return Array.from({ length: n }, (_, c) => seat(lv, sec, cat, lx + c * S, y0 + r * S));
+      });
+    }
+
+    /* mirror left-wing seats to right side */
+    const rwedge = (lv, sec, seats) =>
+      seats.map(s => ({ ...s, id: `${lv}-${sec}-${String(++uid).padStart(4, '0')}`, lv, sec, x: W - s.x - Z }));
+
+    /* mixed row: segments [{cat, n}], centred */
+    function mixrow(lv, sec, segs, y) {
+      const tot = segs.reduce((a, sg) => a + sg.n, 0);
+      const lx = rl(tot); let col = 0;
+      return segs.flatMap(sg => Array.from({ length: sg.n }, () => seat(lv, sec, sg.cat, lx + (col++) * S, y)));
+    }
+
+    /* ─── LAYOUT  (from concept/seat-map.JSON) ─── */
+
+    /* Y anchor points (px) */
+    const Y = {
+      L2_C: 26,          // L2 centre top
+      L2_W: 26 + 2 * S,    // L2 wings start at row-2 (align mid-section)
+      DIV: 26 + 7 * S + 14,
+      L1_T: 26 + 7 * S + 32,  // L1 top_row
+      L1_ST: 26 + 7 * S + 32 + S,  // starlume below top_row
+      L1_GL: 26 + 7 * S + 32 + S + 5 * S,
+      L1_MX: 26 + 7 * S + 32 + S + 5 * S + 5 * S,
+      L1_W0: 26 + 7 * S + 32 + S + S,   // wing0 starts inside starlume area
+      L1_W1: 26 + 7 * S + 32 + S + 5 * S + S,  // wing1 starts inside glowspire area
+    };
+
+    /* centre-left edge of widest row per level (for wing placement) */
+    const L2_CTR_LEFT = rl(25);            // L2 widest = 25 seats
+    const L1_CTR_LEFT = rl(42);            // L1 widest = 42 seats
+
+    /* ── L2 ── */
+    const l2c = [
+      ...blk('L2', 'C0', 'Starlume', Y.L2_C, [25, 25, 25]),
+      ...blk('L2', 'C1', 'Starlume', Y.L2_C + 3 * S, [23, 23]),
+      ...blk('L2', 'C2', 'Lanternwish', Y.L2_C + 5 * S, [23, 23]),
+    ];
+    const l2lwRaw = lwedge('L2', 'LW', 'Lanternwish', Y.L2_W, [4, 5, 6], L2_CTR_LEFT);
+    const l2lw = l2lwRaw;
+    const l2rw = rwedge('L2', 'RW', l2lwRaw);
+
+    /* ── L1 ── */
+    const l1top = blk('L1', 'TOP', 'Auryn', Y.L1_T, [41]);
+    const l1star = blk('L1', 'ST', 'Starlume', Y.L1_ST, [28, 35, 42, 40, 40]);
+    const l1glow = blk('L1', 'GL', 'Glowspire', Y.L1_GL, [26, 31, 33, 35, 37]);
+    const l1mix = mixrow('L1', 'MX', [
+      { cat: 'Glowspire', n: 4 }, { cat: 'Invitation', n: 20 }, { cat: 'Glowspire', n: 3 }
+    ], Y.L1_MX);
+
+    const l1lw0Raw = lwedge('L1', 'LW0', 'Glowspire', Y.L1_W0, [4, 5, 6, 7], L1_CTR_LEFT);
+    const l1lw1Raw = lwedge('L1', 'LW1', 'Auryn', Y.L1_W1, [5, 5], L1_CTR_LEFT);
+    const l1rw0 = rwedge('L1', 'RW0', l1lw0Raw);
+    const l1rw1 = rwedge('L1', 'RW1', l1lw1Raw);
+
+    const ALL = [
+      ...l2c, ...l2lw, ...l2rw,
+      ...l1top, ...l1star, ...l1glow, ...l1mix,
+      ...l1lw0Raw, ...l1lw1Raw, ...l1rw0, ...l1rw1,
+    ];
+
+    /* ─── CANVAS ─── */
+    const STAGE_Y = Y.L1_MX + Z + 16;
+    const STAGE_H = 20;
+    const STAGE_W = Math.round(18 * S);
+    const CANVAS_H = STAGE_Y + STAGE_H + 24;
+
+    const cv = document.getElementById('cv');
+    cv.style.width = W + 'px';
+    cv.style.height = CANVAS_H + 'px';
+
+    /* auto-scale */
+    const outer = document.getElementById('outer');
+    function scale() {
+      const sc = Math.min(1, (outer.clientWidth || 380) / W);
+      cv.style.transform = `scale(${sc})`;
+      cv.style.marginBottom = (CANVAS_H * sc - CANVAS_H) + 'px';
+    }
+    scale(); window.addEventListener('resize', scale);
+
+    /* labels */
+    function lbl(txt, y) {
+      const d = document.createElement('div'); d.className = 'lbl';
+      d.textContent = txt; d.style.cssText = `left:4px;top:${y - 13}px;`;
+      cv.appendChild(d);
+    }
+    lbl('L₂  ·  Upper Balcony', Y.L2_C);
+    lbl('L₁  ·  Main Floor', Y.L1_T);
+
+    /* divider */
+    const dv = document.createElement('div'); dv.className = 'divl';
+    dv.style.top = Y.DIV + 'px'; cv.appendChild(dv);
+
+    /* stage */
+    const stg = document.createElement('div'); stg.id = 'stage'; stg.textContent = 'STAGE';
+    stg.style.cssText = `left:${MX - STAGE_W / 2}px;top:${STAGE_Y}px;width:${STAGE_W}px;height:${STAGE_H}px;`;
+    cv.appendChild(stg);
+
+    const tip = document.getElementById('tip');
+    const modalBg = document.getElementById('seat-modal-bg');
+    document.getElementById('sm-close-btn').onclick = () => modalBg.classList.remove('open');
+    modalBg.addEventListener('click', e => { if (e.target === modalBg) modalBg.classList.remove('open'); });
+
+    ALL.forEach(s => {
+      const el = document.createElement('div');
+      el.className = 'seat';
+      el.style.cssText = `left:${s.x}px;top:${s.y}px;width:${Z}px;height:${Z}px;background:${s.color};`;
+      if (s.cat === 'Invitation') el.classList.add('invitation');
+      el.addEventListener('click', () => {
+        if (s.cat === 'Invitation') return;
+        document.getElementById('smp-dot').style.background = s.color;
+        document.getElementById('smp-cat').textContent = s.cat;
+        document.getElementById('smp-id').style.display = 'none';
+        document.getElementById('smp-price').textContent = 'IDR ' + s.price.toLocaleString('id-ID');
+        modalBg.classList.add('open');
+      });
+      el.addEventListener('mouseenter', () => {
+        if (s.cat === 'Invitation') {
+           tip.innerHTML = `<strong>${s.cat}</strong><br><span style="color:#ff8888">Not for Sale</span>`;
+        } else {
+           tip.innerHTML = `<strong>${s.cat}</strong><br>IDR ${s.price.toLocaleString('id-ID')}`;
+        }
+        tip.style.display = 'block';
+      });
+      el.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+      el.addEventListener('mousemove', e => { tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY - 8) + 'px'; });
+      cv.appendChild(el);
+    });
+
+    /* ─── LEGEND ─── */
+    [['Glowspire', '#A17AB9'], ['Starlume', '#E6B3BF'], ['Lanternwish', '#5DA188'],
+    ['Auryn', '#5783A2'], ['Invitation', '#B07CFF']].forEach(([n, c]) => {
+      const d = document.createElement('div'); d.className = 'li';
+      d.innerHTML = `<div class="sw" style="background:${c}"></div><span>${n}</span>`;
+      document.getElementById('legend').appendChild(d);
+    });
+  </script>
+</body>
+
+</html>

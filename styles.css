@@ -1,0 +1,162 @@
+html {
+    scroll-behavior: smooth;
+}
+
+.glow-button {
+    box-shadow: 0 0 15px rgba(11, 26, 58, 0.4);
+    transition: all 0.3s ease;
+}
+
+.glow-button:hover {
+    box-shadow: 0 0 25px rgba(11, 26, 58, 0.6);
+    transform: translateY(-1px);
+}
+
+.glass-panel {
+    background: rgba(29, 29, 45, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.text-glow {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Seat Map Styles */
+.seat-zone {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.seat-zone:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(125, 211, 252, 0.2);
+    z-index: 10;
+}
+
+.seat-vip {
+    border-color: rgba(59, 130, 246, 0.5);
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(29, 78, 216, 0.3));
+}
+
+.seat-vip:hover {
+    border-color: rgba(59, 130, 246, 0.8);
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(29, 78, 216, 0.4));
+}
+
+.seat-gold {
+    border-color: rgba(245, 158, 11, 0.5);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(180, 83, 9, 0.3));
+}
+
+.seat-gold:hover {
+    border-color: rgba(245, 158, 11, 0.8);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(180, 83, 9, 0.4));
+}
+
+.seat-regular {
+    border-color: rgba(16, 185, 129, 0.5);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(4, 120, 87, 0.3));
+}
+
+.seat-regular:hover {
+    border-color: rgba(16, 185, 129, 0.8);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(4, 120, 87, 0.4));
+}
+
+/* Modal Animations */
+.modal-overlay {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    transform: scale(0.95) translateY(20px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+/* --- Scroll Reveal Animations --- */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-on-scroll.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-scale {
+    transform: scale(0.95);
+}
+
+.reveal-scale.reveal-visible {
+    transform: scale(1);
+}
+
+/* Stagger Delays */
+.delay-100 {
+    transition-delay: 100ms;
+}
+
+.delay-200 {
+    transition-delay: 200ms;
+}
+
+.delay-300 {
+    transition-delay: 300ms;
+}
+
+.delay-400 {
+    transition-delay: 400ms;
+}
+
+
+/* --- Micro Interactions --- */
+
+/* Enhanced Glow Button CTA */
+.glow-button {
+    box-shadow: 0 0 15px rgba(11, 26, 58, 0.4);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glow-button:hover {
+    box-shadow: 0 0 30px rgba(125, 211, 252, 0.4);
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* Ticket Cards */
+.ticket-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ticket-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* VIP Ticket Card Enhanced */
+.ticket-vip {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ticket-vip:hover {
+    transform: translateY(-8px) scale(1.06);
+    border-color: rgba(59, 130, 246, 0.8);
+    box-shadow: 0 25px 50px rgba(59, 130, 246, 0.2);
+}
